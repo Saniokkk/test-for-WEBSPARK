@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>monblanproject</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Roboto:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="relative min-h-screen overflow-x-hidden bg-[#fafafa]">
+    <span class="wave wave--top" aria-hidden="true"></span>
+    <span class="wave wave--bottom" aria-hidden="true"></span>
+
+    <main class="relative z-10 pb-16">
+      <header class="relative bg-white/[0.67] py-8 shadow-[0_4px_24px_0_rgba(0,0,0,0.12),inset_0_12px_24px_0_rgba(0,0,0,0.12)]">
+        <div class="container flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
+          <div class="flex items-start gap-4">
+            <img id="logo" alt="monblanproject logo" class="-mt-[26px] h-28 w-28 sm:h-[138px] sm:w-[138px] desk:ml-[55px]" />
+            <div>
+              <div class="flex flex-wrap items-center gap-3">
+                <h1 class="font-display text-2xl font-medium tracking-[-0.01em] text-ink">monblanproject</h1>
+                <p class="inline-flex h-7 w-[135px] items-center justify-center rounded-[2px] border border-active text-[13px] font-normal tracking-[-0.03em] text-active">
+                  Start on&nbsp;<time datetime="2016-02-17">17-02-2016</time>
+                </p>
+              </div>
+
+              <dl class="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm">
+                <div class="flex items-baseline gap-1">
+                  <dt class="order-2 font-normal text-ink">posts</dt>
+                  <dd id="posts-count" class="order-1 font-medium text-ink">0</dd>
+                </div>
+                <div class="flex items-baseline gap-1">
+                  <dt class="order-2 font-normal text-ink">followers</dt>
+                  <dd id="followers-count" class="order-1 font-medium text-ink">0</dd>
+                </div>
+                <div class="flex items-baseline gap-1">
+                  <dt class="order-2 font-normal text-ink">following</dt>
+                  <dd id="following-count" class="order-1 font-medium text-ink">0</dd>
+                </div>
+              </dl>
+
+              <form id="filter" class="mt-[19px]" aria-label="Filter by date">
+                <fieldset class="m-0 border-0 p-0">
+                  <legend class="sr-only">Filter posts by date</legend>
+                  <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+                    <span aria-hidden="true" class="text-base font-normal text-ink">Date</span>
+
+                    <div class="flex h-7 items-stretch overflow-hidden rounded border border-[#dedede] focus-within:border-active sm:w-[162px]">
+                      <label for="date-from" class="sr-only">Date from</label>
+                      <input
+                        type="text"
+                        id="date-from"
+                        name="from"
+                        placeholder="from"
+                        autocomplete="off"
+                        class="min-w-0 flex-1 px-3 text-sm outline-none"
+                      />
+                      <button
+                        type="button"
+                        data-clear="date-from"
+                        aria-label="Clear date from"
+                        class="flex items-center justify-center border-l border-[#dedede] bg-[#ebebeb] px-0.5 text-muted hover:text-ink"
+                      >
+                        <svg class="icon text-[24px]" aria-hidden="true"><use href="#icon-close"></use></svg>
+                      </button>
+                      <button
+                        type="button"
+                        data-open="date-from"
+                        aria-label="Open calendar (from)"
+                        class="flex items-center justify-center border-l border-[#dedede] bg-[#ebebeb] px-0.5 text-muted hover:text-ink"
+                      >
+                        <svg class="icon text-[24px]" aria-hidden="true"><use href="#icon-calendar"></use></svg>
+                      </button>
+                    </div>
+
+                    <div class="flex h-7 items-stretch overflow-hidden rounded border border-[#dedede] focus-within:border-active sm:w-[162px]">
+                      <label for="date-to" class="sr-only">Date to</label>
+                      <input
+                        type="text"
+                        id="date-to"
+                        name="to"
+                        placeholder="to"
+                        autocomplete="off"
+                        class="min-w-0 flex-1 px-3 text-sm outline-none"
+                      />
+                      <button
+                        type="button"
+                        data-clear="date-to"
+                        aria-label="Clear date to"
+                        class="flex items-center justify-center border-l border-[#dedede] bg-[#ebebeb] px-0.5 text-muted hover:text-ink"
+                      >
+                        <svg class="icon text-[24px]" aria-hidden="true"><use href="#icon-close"></use></svg>
+                      </button>
+                      <button
+                        type="button"
+                        data-open="date-to"
+                        aria-label="Open calendar (to)"
+                        class="flex items-center justify-center border-l border-[#dedede] bg-[#ebebeb] px-0.5 text-muted hover:text-ink"
+                      >
+                        <svg class="icon text-[24px]" aria-hidden="true"><use href="#icon-calendar"></use></svg>
+                      </button>
+                    </div>
+                  </div>
+                </fieldset>
+              </form>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="mt-6" aria-label="Posts feed">
+        <div class="container">
+          <h2 class="sr-only">Posts feed</h2>
+
+          <ul class="mb-4 flex items-center justify-end gap-1" aria-label="View mode">
+            <li>
+              <button
+                type="button"
+                data-view="tiles"
+                aria-pressed="false"
+                aria-label="Tiles view"
+                class="view-btn p-2 text-xl text-muted transition hover:text-active"
+              >
+                <svg class="icon" aria-hidden="true"><use href="#icon-tiles"></use></svg>
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                data-view="rows"
+                aria-pressed="false"
+                aria-label="Rows view"
+                class="view-btn p-2 text-xl text-muted transition hover:text-active"
+              >
+                <svg class="icon" aria-hidden="true"><use href="#icon-rows"></use></svg>
+              </button>
+            </li>
+          </ul>
+
+          <ul id="feed"></ul>
+
+          <p id="empty" hidden role="status" class="py-16 text-center text-muted">
+            Nothing found for the selected period.
+            <button type="button" id="reset" class="ml-1 font-medium text-brand underline">
+              Reset filter
+            </button>
+          </p>
+
+          <div class="mt-10 flex justify-center">
+            <button
+              type="button"
+              id="load-more"
+              class="rounded-full border border-gray-300 px-8 py-2 text-xs font-semibold uppercase tracking-wider text-muted transition hover:border-brand hover:text-brand"
+            >
+              Load more
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,146 @@
+@import "tailwindcss";
+@import "flatpickr/dist/flatpickr.css";
+
+@theme {
+  --color-brand: #40af79;
+  --color-brand-dark: #124757;
+  --color-active: #3d8eda;
+  --color-ink: #000000;
+  --color-muted: #9aa0a6;
+  --font-sans: "Roboto", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --breakpoint-desk: 55.25rem; /* 884px — viewport where the 836px container fits */
+}
+
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  overflow-anchor: none; /* don't pin scroll to the bottom when appending cards */
+}
+
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@utility container {
+  margin-inline: auto;
+  width: 100%;
+  max-width: calc(836px + 32px); /* 836px content + 16px gutters each side */
+  padding-inline: 16px;
+}
+
+.icon {
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
+.wave {
+  position: absolute;
+  z-index: 0;
+  background-repeat: no-repeat;
+  background-size: contain;
+  pointer-events: none;
+}
+.wave--top {
+  top: 0;
+  left: 0;
+  width: min(45vw, 630px);
+  height: min(40vw, 398px);
+  background-image: url("./assets/wave-top.svg");
+}
+.wave--bottom {
+  right: 0;
+  bottom: 0;
+  width: min(28vw, 210px);
+  height: min(48vw, 368px);
+  background-image: url("./assets/wave-bottom.svg");
+  background-position: bottom right;
+}
+
+.flatpickr-calendar {
+  width: 204px;
+  border: 1px solid #dedede;
+  border-radius: 4px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+  font-family: var(--font-sans);
+  padding: 4px;
+}
+.flatpickr-rContainer,
+.flatpickr-days,
+.flatpickr-weekdaycontainer,
+.flatpickr-days .dayContainer {
+  width: 196px;
+  min-width: 196px;
+  max-width: 196px;
+}
+.flatpickr-current-month,
+.flatpickr-current-month input.cur-year,
+.flatpickr-current-month .flatpickr-monthDropdown-months {
+  color: #000;
+  font-weight: 700;
+  font-size: 14px;
+}
+.flatpickr-weekday {
+  color: #000;
+  font-weight: 700;
+  font-size: 13px;
+}
+.flatpickr-day {
+  color: #333437;
+  font-size: 13px;
+  border-radius: 2px;
+  max-width: 28px;
+  height: 23px;
+  line-height: 23px;
+  margin-bottom: 2px; /* row gap so weekend backgrounds don't merge */
+}
+.flatpickr-day:hover,
+.flatpickr-day:focus {
+  background: #f4f4f4;
+  border-color: #f4f4f4;
+}
+.flatpickr-day.prevMonthDay,
+.flatpickr-day.nextMonthDay,
+.flatpickr-day.flatpickr-disabled {
+  color: #929292;
+}
+.dayContainer .flatpickr-day:nth-child(7n + 1) {
+  background: #f4f4f4;
+}
+.flatpickr-day.today {
+  border-color: var(--color-active);
+}
+.flatpickr-day.selected,
+.flatpickr-day.startRange,
+.flatpickr-day.endRange,
+.flatpickr-day.selected:hover,
+.flatpickr-day.startRange:hover,
+.flatpickr-day.endRange:hover {
+  background: var(--color-active);
+  border-color: var(--color-active);
+  color: #fff;
+}
+.flatpickr-months .flatpickr-prev-month svg,
+.flatpickr-months .flatpickr-next-month svg {
+  width: 14px;
+  height: 14px;
+  fill: #000;
+}
+.flatpickr-months .flatpickr-prev-month:hover svg,
+.flatpickr-months .flatpickr-next-month:hover svg {
+  fill: var(--color-active);
+}
